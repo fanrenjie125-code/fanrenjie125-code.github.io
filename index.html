@@ -8,6 +8,15 @@
       name="description"
       content="凡星宇的个人作品集网站，展示设计、前端、品牌视觉与影像创作。"
     />
+    <link
+      rel="preload"
+      as="image"
+      href="src/assets/fanxingyu/optimized/fan-hero-daylight-1600.webp"
+      imagesrcset="src/assets/fanxingyu/optimized/fan-hero-daylight-960.webp 960w, src/assets/fanxingyu/optimized/fan-hero-daylight-1600.webp 1600w"
+      imagesizes="100vw"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <title>凡星宇 · Daylight Portfolio</title>
     <link rel="stylesheet" href="src/styles.css" />
   </head>
@@ -23,19 +32,18 @@
           </button>
           <nav id="site-nav" aria-label="主导航">
             <a href="#about">关于我</a>
+            <a href="#universe">互动宇宙</a>
             <a href="#directions">我的方向</a>
             <a href="#work">作品精选</a>
             <a href="#practice">学习与实践</a>
             <a href="#contact">联系我</a>
           </nav>
         </header>
+        <div class="scroll-progress" aria-hidden="true"></div>
+        <div class="cursor-light" aria-hidden="true"></div>
 
-        <section
-          class="hero-section"
-          id="top"
-          style="background-image: url('src/assets/fanxingyu/fan-hero-daylight.png')"
-        >
-          <div class="hero-copy">
+        <section class="hero-section immersive-hero" id="top">
+          <div class="hero-copy" data-reveal>
             <p class="eyebrow">DAYLIGHT PORTFOLIO</p>
             <h1>凡星宇</h1>
             <p class="hero-lede">用设计、技术与表达，搭建属于自己的<span>作品宇宙。</span></p>
@@ -49,9 +57,13 @@
               <a href="#contact">in</a>
             </div>
           </div>
+          <div class="hero-orbit" aria-label="页面互动提示">
+            <button type="button" data-jump="#universe">探索宇宙</button>
+            <span>移动鼠标或触摸屏幕，页面会跟随光线变化</span>
+          </div>
         </section>
 
-        <section class="section about-grid" id="about">
+        <section class="section about-grid" id="about" data-reveal>
           <div class="section-heading">
             <span></span>
             <h2>关于我</h2>
@@ -68,7 +80,14 @@
             <a class="inline-link" href="#contact">更多关于我 →</a>
           </div>
           <figure class="portrait-card">
-            <img src="src/assets/fanxingyu/fan-portrait.png" alt="凡星宇个人形象照" />
+            <img
+              src="src/assets/fanxingyu/optimized/fan-portrait-720.webp"
+              alt="凡星宇个人形象照"
+              width="720"
+              height="899"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>Fan Xingyu</figcaption>
           </figure>
           <div class="profile-list" aria-label="个人信息亮点">
@@ -91,7 +110,78 @@
           </div>
         </section>
 
-        <section class="section" id="directions">
+        <section class="section immersive-section" id="universe" data-reveal>
+          <div class="section-title-row">
+            <div class="section-heading">
+              <span></span>
+              <h2>互动宇宙</h2>
+            </div>
+            <p class="section-note">
+              这不是一张静态作品表。点击热点，查看凡星宇如何把设计、代码、视觉和影像连成一条创作路径。
+            </p>
+          </div>
+          <div class="immersion-grid">
+            <figure class="immersion-stage" data-tilt>
+              <picture>
+                <source
+                  id="topic-stage-source"
+                  media="(max-width: 760px)"
+                  srcset="src/assets/fanxingyu/optimized/universe-design-760.webp"
+                />
+                <img
+                  id="topic-stage-image"
+                  src="src/assets/fanxingyu/optimized/universe-design-1200.webp"
+                  alt="凡星宇界面体验设计工作台"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <button class="hotspot is-active" type="button" data-topic="design" style="--x: 42%; --y: 43%">
+                <span></span>设计
+              </button>
+              <button class="hotspot" type="button" data-topic="code" style="--x: 56%; --y: 52%">
+                <span></span>代码
+              </button>
+              <button class="hotspot" type="button" data-topic="visual" style="--x: 73%; --y: 35%">
+                <span></span>视觉
+              </button>
+              <button class="hotspot" type="button" data-topic="film" style="--x: 69%; --y: 67%">
+                <span></span>影像
+              </button>
+            </figure>
+            <aside class="immersion-panel" aria-live="polite">
+              <p class="panel-kicker">ACTIVE FIELD</p>
+              <h3 id="topic-title">从问题开始设计</h3>
+              <p id="topic-copy">
+                把需求拆成信息、流程和情绪，再用界面原型反复校准。作品不只追求好看，也要让人知道下一步该做什么。
+              </p>
+              <div class="signal-list" aria-label="能力信号">
+                <span>信息架构</span>
+                <span>原型推演</span>
+                <span>视觉节奏</span>
+              </div>
+              <div class="shake-control">
+                <button class="shake-button" type="button" data-shake-toggle aria-pressed="false">
+                  <span aria-hidden="true"></span>摇一摇切换
+                </button>
+                <small class="shake-status">手机端可开启</small>
+              </div>
+              <img
+                id="topic-panel-image"
+                src="src/assets/fanxingyu/optimized/universe-design-760.webp"
+                alt="凡星宇界面体验设计工作台细节"
+                width="760"
+                height="428"
+                loading="lazy"
+                decoding="async"
+              />
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="directions" data-reveal>
           <div class="section-heading">
             <span></span>
             <h2>我的方向</h2>
@@ -120,7 +210,7 @@
           </div>
         </section>
 
-        <section class="section work-section" id="work">
+        <section class="section work-section" id="work" data-reveal>
           <div class="section-title-row">
             <div class="section-heading">
               <span></span>
@@ -134,42 +224,170 @@
             </div>
           </div>
           <div class="project-grid">
-            <article class="project-card" data-type="design">
-              <img src="src/assets/fanxingyu/project-dashboard.png" alt="数据可视化平台项目缩略图" />
+            <article class="project-card" data-type="design" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-dashboard-760.webp"
+                alt="数据可视化平台项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
               <div>
                 <h3>数据可视化平台 Design+Code</h3>
                 <p>面向活动组织的数据概览页，把指标、图表和操作入口收束到一个清晰工作台。</p>
                 <footer><span># Web Design   # Frontend</span><time>2024.04</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
               </div>
             </article>
-            <article class="project-card" data-type="design">
-              <img src="src/assets/fanxingyu/project-campus.png" alt="校园互助平台项目缩略图" />
+            <article class="project-card" data-type="design" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-campus-760.webp"
+                alt="校园互助平台项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
               <div>
                 <h3>校园互助平台「帮」</h3>
                 <p>围绕同学互助场景完成移动端产品设计，重点优化发布、筛选与沟通体验。</p>
                 <footer><span># Product Design   # UX</span><time>2024.01</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
               </div>
             </article>
-            <article class="project-card" data-type="visual">
-              <img src="src/assets/fanxingyu/project-branding.png" alt="山野茶饮品牌视觉项目缩略图" />
+            <article class="project-card" data-type="visual" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-branding-760.webp"
+                alt="山野茶饮品牌视觉项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
               <div>
                 <h3>山野茶饮品牌视觉设计</h3>
                 <p>从自然意象提炼视觉符号，完成包装、社媒图形和基础品牌规范。</p>
                 <footer><span># Branding   # Visual</span><time>2023.11</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
               </div>
             </article>
-            <article class="project-card" data-type="film">
-              <img src="src/assets/fanxingyu/project-film.png" alt="远山在呼吸短片项目缩略图" />
+            <article class="project-card" data-type="film" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-film-760.webp"
+                alt="远山在呼吸短片项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
               <div>
                 <h3>短片《远山在呼吸》</h3>
                 <p>独立完成拍摄与剪辑，用路途、光线和声音建立一段安静的旅行叙事。</p>
                 <footer><span># Video   # Film</span><time>2023.08</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
+              </div>
+            </article>
+            <article class="project-card" data-type="design" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-campus-mobile-760.webp"
+                alt="校园互助移动应用项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>移动互助 App 体验稿</h3>
+                <p>围绕任务发布、消息反馈和筛选路径做移动端界面推演，让校园协作更容易开始。</p>
+                <footer><span># Mobile UX   # Prototype</span><time>2024.05</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
+              </div>
+            </article>
+            <article class="project-card" data-type="design" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-dashboard-ui-760.webp"
+                alt="信息看板交互实验项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>信息看板交互实验</h3>
+                <p>把状态、趋势和重点操作放进同一张工作台，练习复杂信息的优先级整理。</p>
+                <footer><span># Dashboard   # Interaction</span><time>2024.03</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
+              </div>
+            </article>
+            <article class="project-card" data-type="visual" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-tea-identity-760.webp"
+                alt="茶饮包装视觉延展项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>茶饮包装视觉延展</h3>
+                <p>把品牌识别延伸到杯型、包装和陈列画面，在自然材质里保持统一的视觉秩序。</p>
+                <footer><span># Packaging   # Identity</span><time>2023.12</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
+              </div>
+            </article>
+            <article class="project-card" data-type="visual" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-poster-system-760.webp"
+                alt="海报系统与图形实验项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>海报系统与图形实验</h3>
+                <p>用版式、色块和图形节奏搭建一组可延展的视觉系统，适合活动与作品展示。</p>
+                <footer><span># Poster   # Graphic</span><time>2023.09</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
+              </div>
+            </article>
+            <article class="project-card" data-type="film" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-film-studio-760.webp"
+                alt="影像剪辑工作台项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>影像剪辑工作台</h3>
+                <p>整理分镜、素材和声音节奏，把一次拍摄转化成可以反复推敲的影像叙事。</p>
+                <footer><span># Editing   # Storyboard</span><time>2023.07</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
+              </div>
+            </article>
+            <article class="project-card" data-type="film" tabindex="0">
+              <img
+                src="src/assets/fanxingyu/optimized/project-mountain-road-760.webp"
+                alt="山路观察短片计划项目缩略图"
+                width="760"
+                height="475"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>山路观察短片计划</h3>
+                <p>从清晨山路和旅行片段里提取情绪线索，练习用镜头记录真实环境的呼吸感。</p>
+                <footer><span># Documentary   # Travel</span><time>2023.06</time></footer>
+                <button class="project-open" type="button">沉浸查看</button>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="section practice-grid" id="practice">
+        <section class="section practice-grid" id="practice" data-reveal>
           <div>
             <div class="section-heading">
               <span></span>
@@ -194,14 +412,22 @@
               </article>
             </div>
           </div>
-          <img class="learning-image" src="src/assets/fanxingyu/learning-code.png" alt="凡星宇学习前端与设计的工作台" />
+          <img
+            class="learning-image"
+            src="src/assets/fanxingyu/optimized/learning-code-900.webp"
+            alt="凡星宇学习前端与设计的工作台"
+            width="900"
+            height="675"
+            loading="lazy"
+            decoding="async"
+          />
           <div class="quote-panel">
             <p>“持续学习，刻意练习，在实践中创造真实的价值。”</p>
             <a href="#contact">我的学习笔记 →</a>
           </div>
         </section>
 
-        <section class="section contact-grid" id="contact">
+        <section class="section contact-grid" id="contact" data-reveal>
           <div>
             <div class="section-heading">
               <span></span>
@@ -235,6 +461,17 @@
       </main>
     </div>
 
+    <dialog class="project-modal" aria-label="作品详情">
+      <button class="modal-close" type="button" aria-label="关闭作品详情">×</button>
+      <div class="modal-media"></div>
+      <div class="modal-copy">
+        <p>PROJECT FOCUS</p>
+        <h2></h2>
+        <span></span>
+        <strong></strong>
+      </div>
+    </dialog>
+
     <script>
       const menuToggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('#site-nav');
@@ -242,6 +479,59 @@
       const projectCards = document.querySelectorAll('.project-card');
       const contactForm = document.querySelector('.contact-form');
       const formStatus = document.querySelector('.form-status');
+      const root = document.documentElement;
+      const progress = document.querySelector('.scroll-progress');
+      const modal = document.querySelector('.project-modal');
+      const modalMedia = modal?.querySelector('.modal-media');
+      const modalTitle = modal?.querySelector('h2');
+      const modalDesc = modal?.querySelector('strong');
+      const modalTags = modal?.querySelector('.modal-copy span');
+      const universeSection = document.querySelector('.immersive-section');
+      const topicStageSource = document.querySelector('#topic-stage-source');
+      const topicStageImage = document.querySelector('#topic-stage-image');
+      const topicPanelImage = document.querySelector('#topic-panel-image');
+      const shakeButton = document.querySelector('[data-shake-toggle]');
+      const shakeStatus = document.querySelector('.shake-status');
+      const topicContent = {
+        design: {
+          title: '从问题开始设计',
+          copy:
+            '把需求拆成信息、流程和情绪，再用界面原型反复校准。作品不只追求好看，也要让人知道下一步该做什么。',
+          tags: ['信息架构', '原型推演', '视觉节奏'],
+          imageDesktop: 'src/assets/fanxingyu/optimized/universe-design-1200.webp',
+          imageMobile: 'src/assets/fanxingyu/optimized/universe-design-760.webp',
+          alt: '凡星宇界面体验设计工作台',
+        },
+        code: {
+          title: '把原型变成可用页面',
+          copy:
+            '用前端把动效、响应式和性能落地。每一次点击、筛选和弹层，都服务于更清楚的浏览体验。',
+          tags: ['React 思维', '静态部署', '性能优化'],
+          imageDesktop: 'src/assets/fanxingyu/optimized/universe-code-1200.webp',
+          imageMobile: 'src/assets/fanxingyu/optimized/universe-code-760.webp',
+          alt: '凡星宇前端代码与网页预览工作台',
+        },
+        visual: {
+          title: '建立能被记住的视觉语言',
+          copy:
+            '从色彩、图像和材质里提炼识别点，让作品拥有统一气质，同时保留不同项目的现场感。',
+          tags: ['品牌系统', '图像叙事', '包装表达'],
+          imageDesktop: 'src/assets/fanxingyu/optimized/universe-visual-1200.webp',
+          imageMobile: 'src/assets/fanxingyu/optimized/universe-visual-760.webp',
+          alt: '凡星宇品牌视觉与包装设计工作台',
+        },
+        film: {
+          title: '用影像记录观察',
+          copy:
+            '把路途、天气和人的状态剪成节奏。影像作品让作品集不只停留在屏幕，也有真实世界的呼吸。',
+          tags: ['分镜', '剪辑', '情绪节奏'],
+          imageDesktop: 'src/assets/fanxingyu/optimized/universe-film-1200.webp',
+          imageMobile: 'src/assets/fanxingyu/optimized/universe-film-760.webp',
+          alt: '凡星宇影像拍摄与剪辑工作台',
+        },
+      };
+      const topicOrder = Object.keys(topicContent);
+      let activeTopic = 'design';
 
       menuToggle?.addEventListener('click', () => {
         const isOpen = nav.classList.toggle('is-open');
@@ -268,6 +558,183 @@
       contactForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         formStatus.hidden = false;
+      });
+
+      document.querySelectorAll('[data-jump]').forEach((button) => {
+        button.addEventListener('click', () => {
+          document.querySelector(button.dataset.jump)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      let raf = 0;
+      window.addEventListener('pointermove', (event) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          const x = event.clientX / Math.max(window.innerWidth, 1);
+          const y = event.clientY / Math.max(window.innerHeight, 1);
+          root.style.setProperty('--mx', x.toFixed(3));
+          root.style.setProperty('--my', y.toFixed(3));
+          root.style.setProperty('--drift-x', `${((0.5 - x) * 22).toFixed(2)}px`);
+          root.style.setProperty('--drift-y', `${((0.5 - y) * 14).toFixed(2)}px`);
+          root.style.setProperty('--light-x', `${event.clientX}px`);
+          root.style.setProperty('--light-y', `${event.clientY}px`);
+          raf = 0;
+        });
+      });
+
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? window.scrollY / max : 0;
+        progress.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((node) => revealObserver.observe(node));
+
+      document.querySelectorAll('[data-tilt]').forEach((stage) => {
+        stage.addEventListener('pointermove', (event) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          stage.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
+          stage.style.setProperty('--tilt-y', `${(x * 7).toFixed(2)}deg`);
+        });
+        stage.addEventListener('pointerleave', () => {
+          stage.style.setProperty('--tilt-x', '0deg');
+          stage.style.setProperty('--tilt-y', '0deg');
+        });
+      });
+
+      const flashUniverse = (className) => {
+        if (!universeSection) return;
+        universeSection.classList.remove(className);
+        void universeSection.offsetWidth;
+        universeSection.classList.add(className);
+        window.setTimeout(() => universeSection.classList.remove(className), 620);
+      };
+
+      const setTopic = (topic, source = 'tap') => {
+        const content = topicContent[topic];
+        if (!content) return;
+        activeTopic = topic;
+        document.querySelector('#topic-title').textContent = content.title;
+        document.querySelector('#topic-copy').textContent = content.copy;
+        document.querySelector('.signal-list').innerHTML = content.tags.map((tag) => `<span>${tag}</span>`).join('');
+        if (topicStageSource) topicStageSource.srcset = content.imageMobile;
+        if (topicStageImage) {
+          topicStageImage.src = content.imageDesktop;
+          topicStageImage.alt = content.alt;
+        }
+        if (topicPanelImage) {
+          topicPanelImage.src = content.imageMobile;
+          topicPanelImage.alt = `${content.alt}细节`;
+        }
+        document.querySelectorAll('.hotspot').forEach((hotspot) => {
+          hotspot.classList.toggle('is-active', hotspot.dataset.topic === topic);
+        });
+        flashUniverse(source === 'shake' ? 'is-shaking' : 'is-switching');
+      };
+      document.querySelectorAll('.hotspot').forEach((hotspot) => {
+        hotspot.addEventListener('click', () => setTopic(hotspot.dataset.topic));
+      });
+
+      const warmTopicImages = () => {
+        Object.values(topicContent).forEach((content) => {
+          [content.imageDesktop, content.imageMobile].forEach((src) => {
+            const image = new Image();
+            image.src = src;
+          });
+        });
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(warmTopicImages, { timeout: 2600 });
+      } else {
+        window.setTimeout(warmTopicImages, 1800);
+      }
+
+      let shakeEnabled = false;
+      let lastShakeAt = 0;
+      const updateShakeStatus = (text, active = false) => {
+        if (shakeStatus) shakeStatus.textContent = text;
+        shakeButton?.classList.toggle('is-active', active);
+        shakeButton?.setAttribute('aria-pressed', String(active));
+      };
+
+      const handleDeviceMotion = (event) => {
+        const acceleration = event.accelerationIncludingGravity || event.acceleration;
+        if (!acceleration) return;
+        const x = acceleration.x || 0;
+        const y = acceleration.y || 0;
+        const z = acceleration.z || 0;
+        const force = Math.sqrt(x * x + y * y + z * z);
+        const now = Date.now();
+        if (force < 22 || now - lastShakeAt < 950) return;
+        lastShakeAt = now;
+        const index = topicOrder.indexOf(activeTopic);
+        const nextTopic = topicOrder[(index + 1) % topicOrder.length];
+        setTopic(nextTopic, 'shake');
+        navigator.vibrate?.(35);
+        updateShakeStatus('已切换', true);
+      };
+
+      const enableShake = async () => {
+        if (!('DeviceMotionEvent' in window)) {
+          updateShakeStatus('设备不支持', false);
+          return;
+        }
+        if (shakeEnabled) {
+          updateShakeStatus('已开启', true);
+          return;
+        }
+        try {
+          if (typeof DeviceMotionEvent.requestPermission === 'function') {
+            const permission = await DeviceMotionEvent.requestPermission();
+            if (permission !== 'granted') {
+              updateShakeStatus('未授权', false);
+              return;
+            }
+          }
+          window.addEventListener('devicemotion', handleDeviceMotion, { passive: true });
+          shakeEnabled = true;
+          updateShakeStatus('已开启', true);
+        } catch {
+          updateShakeStatus('开启失败', false);
+        }
+      };
+      shakeButton?.addEventListener('click', enableShake);
+
+      const openProject = (card) => {
+        const image = card.querySelector('img');
+        modalMedia.style.backgroundImage = `url("${image.src}")`;
+        modalTitle.textContent = card.querySelector('h3')?.textContent ?? '';
+        modalDesc.textContent = card.querySelector('p')?.textContent ?? '';
+        modalTags.textContent = card.querySelector('footer span')?.textContent ?? '';
+        modal.showModal();
+      };
+      projectCards.forEach((card) => {
+        card.addEventListener('click', () => openProject(card));
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openProject(card);
+          }
+        });
+      });
+      modal?.querySelector('.modal-close')?.addEventListener('click', () => modal.close());
+      modal?.addEventListener('click', (event) => {
+        if (event.target === modal) modal.close();
       });
     </script>
   </body>
