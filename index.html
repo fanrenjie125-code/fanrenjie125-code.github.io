@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta
+      name="description"
+      content="凡星宇的个人作品集网站，展示设计、前端、品牌视觉与影像创作。"
+    />
+    <title>凡星宇 · Daylight Portfolio</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div id="root">
+      <main class="site-shell">
+        <header class="site-header">
+          <a class="brand" href="#top" aria-label="返回凡星宇首页">凡星宇 <span aria-hidden="true">✦</span></a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav id="site-nav" aria-label="主导航">
+            <a href="#about">关于我</a>
+            <a href="#directions">我的方向</a>
+            <a href="#work">作品精选</a>
+            <a href="#practice">学习与实践</a>
+            <a href="#contact">联系我</a>
+          </nav>
+        </header>
+
+        <section
+          class="hero-section"
+          id="top"
+          style="background-image: url('src/assets/fanxingyu/fan-hero-daylight.png')"
+        >
+          <div class="hero-copy">
+            <p class="eyebrow">DAYLIGHT PORTFOLIO</p>
+            <h1>凡星宇</h1>
+            <p class="hero-lede">用设计、技术与表达，搭建属于自己的<span>作品宇宙。</span></p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#work">查看作品 <span aria-hidden="true">→</span></a>
+              <a class="text-button" href="#about">了解我 <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="social-row" aria-label="社交链接">
+              <a href="#contact">Git</a>
+              <a href="#contact">Bē</a>
+              <a href="#contact">in</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section about-grid" id="about">
+          <div class="section-heading">
+            <span></span>
+            <h2>关于我</h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              你好，我是凡星宇，一名热爱创造的学生与独立创作者。我相信设计让想法被看见，
+              技术让想法成为现实，表达让价值与人产生连接。
+            </p>
+            <p>
+              我正在用持续的学习与实践，搭建属于自己的作品宇宙：有界面设计、前端实验、
+              品牌视觉，也有影像与写作。
+            </p>
+            <a class="inline-link" href="#contact">更多关于我 →</a>
+          </div>
+          <figure class="portrait-card">
+            <img src="src/assets/fanxingyu/fan-portrait.png" alt="凡星宇个人形象照" />
+            <figcaption>Fan Xingyu</figcaption>
+          </figure>
+          <div class="profile-list" aria-label="个人信息亮点">
+            <article>
+              <strong>本科在读</strong>
+              <p>产品设计与计算机相关课程持续学习中</p>
+            </article>
+            <article>
+              <strong>热爱观察与解决问题</strong>
+              <p>从真实需求中寻找更清晰的表达方式</p>
+            </article>
+            <article>
+              <strong>工具与语言</strong>
+              <p>Figma / Photoshop / VS Code / React / TypeScript</p>
+            </article>
+            <article>
+              <strong>喜欢记录与分享</strong>
+              <p>写作、拍摄、复盘，把成长变成可追踪的作品</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="directions">
+          <div class="section-heading">
+            <span></span>
+            <h2>我的方向</h2>
+          </div>
+          <div class="direction-grid">
+            <article class="direction-item">
+              <span>UX</span>
+              <h3>界面与体验设计</h3>
+              <p>从用户目标出发，整理信息层级，让复杂流程变得清晰、顺手、可持续迭代。</p>
+            </article>
+            <article class="direction-item">
+              <span>FE</span>
+              <h3>前端与交互开发</h3>
+              <p>用 React、TypeScript 和动效细节，把草图与原型推进成真实可用的页面。</p>
+            </article>
+            <article class="direction-item">
+              <span>VI</span>
+              <h3>视觉与品牌表达</h3>
+              <p>在字体、色彩、图像与节奏之间建立秩序，让作品有更稳定的识别度。</p>
+            </article>
+            <article class="direction-item">
+              <span>WR</span>
+              <h3>内容与影像创作</h3>
+              <p>用镜头和文字记录观察，把体验、故事和观点表达得更完整。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section work-section" id="work">
+          <div class="section-title-row">
+            <div class="section-heading">
+              <span></span>
+              <h2>作品精选</h2>
+            </div>
+            <div class="filter-tabs" role="group" aria-label="作品筛选">
+              <button class="is-active" type="button" data-filter="all">全部作品</button>
+              <button type="button" data-filter="design">设计</button>
+              <button type="button" data-filter="visual">视觉</button>
+              <button type="button" data-filter="film">影像</button>
+            </div>
+          </div>
+          <div class="project-grid">
+            <article class="project-card" data-type="design">
+              <img src="src/assets/fanxingyu/project-dashboard.png" alt="数据可视化平台项目缩略图" />
+              <div>
+                <h3>数据可视化平台 Design+Code</h3>
+                <p>面向活动组织的数据概览页，把指标、图表和操作入口收束到一个清晰工作台。</p>
+                <footer><span># Web Design   # Frontend</span><time>2024.04</time></footer>
+              </div>
+            </article>
+            <article class="project-card" data-type="design">
+              <img src="src/assets/fanxingyu/project-campus.png" alt="校园互助平台项目缩略图" />
+              <div>
+                <h3>校园互助平台「帮」</h3>
+                <p>围绕同学互助场景完成移动端产品设计，重点优化发布、筛选与沟通体验。</p>
+                <footer><span># Product Design   # UX</span><time>2024.01</time></footer>
+              </div>
+            </article>
+            <article class="project-card" data-type="visual">
+              <img src="src/assets/fanxingyu/project-branding.png" alt="山野茶饮品牌视觉项目缩略图" />
+              <div>
+                <h3>山野茶饮品牌视觉设计</h3>
+                <p>从自然意象提炼视觉符号，完成包装、社媒图形和基础品牌规范。</p>
+                <footer><span># Branding   # Visual</span><time>2023.11</time></footer>
+              </div>
+            </article>
+            <article class="project-card" data-type="film">
+              <img src="src/assets/fanxingyu/project-film.png" alt="远山在呼吸短片项目缩略图" />
+              <div>
+                <h3>短片《远山在呼吸》</h3>
+                <p>独立完成拍摄与剪辑，用路途、光线和声音建立一段安静的旅行叙事。</p>
+                <footer><span># Video   # Film</span><time>2023.08</time></footer>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section practice-grid" id="practice">
+          <div>
+            <div class="section-heading">
+              <span></span>
+              <h2>学习与实践</h2>
+            </div>
+            <div class="timeline">
+              <article>
+                <time>2024.02</time>
+                <p>参与 Google 开发者社区 GDG 前端工作坊，完成组件化页面练习。</p>
+              </article>
+              <article>
+                <time>2023.10</time>
+                <p>校级创新创业项目结题，负责产品原型与展示材料。</p>
+              </article>
+              <article>
+                <time>2023.07</time>
+                <p>完成视觉创作训练，梳理个人作品集的方向和标准。</p>
+              </article>
+              <article>
+                <time>2023.03</time>
+                <p>参与开源项目文档优化，开始系统学习前端协作流程。</p>
+              </article>
+            </div>
+          </div>
+          <img class="learning-image" src="src/assets/fanxingyu/learning-code.png" alt="凡星宇学习前端与设计的工作台" />
+          <div class="quote-panel">
+            <p>“持续学习，刻意练习，在实践中创造真实的价值。”</p>
+            <a href="#contact">我的学习笔记 →</a>
+          </div>
+        </section>
+
+        <section class="section contact-grid" id="contact">
+          <div>
+            <div class="section-heading">
+              <span></span>
+              <h2>联系我</h2>
+            </div>
+            <p class="contact-intro">如果你有合作想法、项目机会，或只是想聊聊设计与技术，欢迎联系我。</p>
+          </div>
+          <div class="contact-list">
+            <a href="mailto:fanxingyu.design@gmail.com">fanxingyu.design@gmail.com</a>
+            <a href="tel:+8618812345678">+86 188 1234 5678</a>
+            <span>中国 · 杭州</span>
+          </div>
+          <form class="contact-form">
+            <label>
+              你的称呼
+              <input name="name" type="text" placeholder="例如：张同学" required />
+            </label>
+            <label>
+              想聊什么
+              <textarea name="message" rows="4" placeholder="项目、合作、作品反馈都可以" required></textarea>
+            </label>
+            <button type="submit">发邮件给我 <span aria-hidden="true">→</span></button>
+            <p class="form-status" role="status" hidden>已收到你的留言草稿，我们可以继续完善发送方式。</p>
+          </form>
+        </section>
+
+        <footer class="site-footer">
+          <span>© 2026 凡星宇 · 保留所有权利</span>
+          <a href="#top" aria-label="回到顶部">↑</a>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const menuToggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#site-nav');
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const projectCards = document.querySelectorAll('.project-card');
+      const contactForm = document.querySelector('.contact-form');
+      const formStatus = document.querySelector('.form-status');
+
+      menuToggle?.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          menuToggle?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+          projectCards.forEach((card) => {
+            card.hidden = filter !== 'all' && card.dataset.type !== filter;
+          });
+        });
+      });
+
+      contactForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        formStatus.hidden = false;
+      });
+    </script>
+  </body>
+</html>
